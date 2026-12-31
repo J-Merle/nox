@@ -33,7 +33,6 @@ class StatId(IntEnum):
     AGI_DEBUF = 154
     INTEL_DEBUF = 155
     STRENGTH_DEBUF = 157
-    DAMAGE_FIRE = 168  # legacy
     INIT = 174  # legacy
     PROSPECTING = 176
     HEAL = 178  # legacy
@@ -44,6 +43,11 @@ class StatId(IntEnum):
     DAMAGE_REFLECT = 220  # legacy
     ESCAPE = 240  # legacy
     ESCAPE_DEBUF = 242  # legacy
+    DAMAGE_EARTH = 422  # likely (game effect ids, Gelano exo "#424 6")
+    DAMAGE_FIRE = 424
+    DAMAGE_WATER = 426
+    DAMAGE_AIR = 428
+    DAMAGE_NEUTRAL = 430
     TACKLE = 753
     HUNTING_WEAPON = 795
     MODIFIED_BY = 985  # text effect: name of who modified (smithmagic) the item

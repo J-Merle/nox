@@ -111,7 +111,6 @@ Ids match the game's effect ids. Maluses are **not** negative values: they are s
 | 154 | AGI_DEBUF         | dumps (Dora, Bottes de satisfaction)    |
 | 155 | INTEL_DEBUF       | dumps (Bottes de satisfaction)          |
 | 157 | STRENGTH_DEBUF    | dumps (Bottes de satisfaction)          |
-| 168 | DAMAGE_FIRE       | legacy, unverified                      |
 | 174 | INIT              | legacy                                  |
 | 176 | PROSPECTING       | dumps (annotated)                       |
 | 178 | HEAL              | legacy                                  |
@@ -122,16 +121,21 @@ Ids match the game's effect ids. Maluses are **not** negative values: they are s
 | 220 | DAMAGE_REFLECT    | legacy                                  |
 | 240 | ESCAPE            | legacy                                  |
 | 242 | ESCAPE_DEBUF      | legacy                                  |
+| 422 | DAMAGE_EARTH      | guess (game effect ids)                 |
+| 424 | DAMAGE_FIRE       | likely (Gelano exo value 6)             |
+| 426 | DAMAGE_WATER      | guess (game effect ids)                 |
+| 428 | DAMAGE_AIR        | guess (game effect ids)                 |
+| 430 | DAMAGE_NEUTRAL    | guess (game effect ids)                 |
 | 753 | TACKLE            | dumps (weapon), likely                  |
 | 795 | HUNTING_WEAPON    | dumps (weapon, value 1), likely         |
 | 985 | MODIFIED_BY       | dumps (text effect on an exo item)      |
 | 988 | CRAFTED_BY        | dumps (text effect: crafter name)       |
 
-Seen but unnamed: 414, 418, 424 (small values on Gelano / boots, likely exo or damage stats),
-2825 (value 0).
+Seen but unnamed: 414 (boots, value 10), 418 (Gelano / boots, values 5-6), 2825 (value 0).
+The legacy code used 168 as fire damage; in the game's ids it is more likely "-AP".
 
 ## Open questions
 
-- Names of effect ids 414, 418, 424 and 2825; whether 168 really is fire damage.
+- Names of effect ids 414, 418 and 2825; confirm the 422-430 elemental damage ids in game.
 - Meaning of the outer envelope fields and of client -> server frames.
 - Mapping of item type ids and gids to names.
