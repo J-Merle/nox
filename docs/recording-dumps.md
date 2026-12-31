@@ -61,7 +61,7 @@ Fixtures must be **small** and **free of personal data**.
    ```
    This writes `captures/hex/0001_<type>.hex`, `0002_<type>.hex`... Each file holds one complete
    frame (length prefix included) with a header comment. `--save-hex` also works with `live`.
-2. Pick the file(s) you need (e.g. `*_iqs.hex` for HDV listings), copy them to
+2. Pick the file(s) you need (e.g. `*_csrv.hex` for HDV listings), copy them to
    `tests/fixtures/<name>.hex` and fill in the `TODO` header line: game version, in-game action,
    values seen on screen.
 3. Check it decodes: `uv run nox replay tests/fixtures/<name>.hex --top 0`.
@@ -82,6 +82,6 @@ Symptoms: no output, `Lost stream sync` warnings, parse errors, wrong values.
 
 1. Record the same action as an existing fixture (e.g. open the same HDV item).
 2. `replay --debug` both the old fixture and the new capture; diff the trees.
-3. Typical changes: renamed type suffix (`iqs` -> other 3 letters), renumbered fields,
+3. Typical changes: renamed type suffix (`iqs` -> `csrv` on 2026-12-31), renumbered fields,
    new envelope path. Update the parser / registry and `docs/protocol.md`.
 4. Add the new dump as a fixture and keep old fixtures only if the old format still matters.

@@ -15,7 +15,7 @@ uv sync                                   # install deps (.venv)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                               # strict, covers src/ and tests/
 uv run pytest                             # offline only, no capture privileges needed
-uv run nox replay tests/fixtures/dora.hex # quick end-to-end smoke check
+uv run nox replay tests/fixtures/hdv_dora.hex # quick end-to-end smoke check
 ```
 
 Live capture (`nox live` / `nox record`) needs Npcap + admin on Windows or root/CAP_NET_RAW on
@@ -32,7 +32,7 @@ Data flows strictly downward; lower layers never import higher ones.
 | proto        | `proto/framing.py`        | varint length-prefixed frames, resync                  |
 |              | `proto/envelope.py`       | find `Any(type_url, value)` in a frame                 |
 |              | `proto/wire.py`           | schema-less protobuf decoder (`Message`, `DecodeError`) |
-| messages     | `messages/registry.py`, `hdv.py` | type suffix (`"iqs"`) -> typed parser            |
+| messages     | `messages/registry.py`, `hdv.py` | type suffix (`"csrv"`) -> typed parser            |
 | domain       | `domain/`                 | `Item`, `Effect`, `StatId`, scoring (pure, no I/O)     |
 | orchestration| `pipeline.py`             | wires layers, returns `DecodedMessage`s (UI-agnostic)   |
 | UI           | `cli.py`, `output/console.py` | argparse + text rendering only                     |

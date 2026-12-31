@@ -19,7 +19,7 @@ class AnyMessage:
 
     @property
     def type_name(self) -> str:
-        """Short message type, e.g. ``"iqs"`` for ``type.ankama.com/iqs``."""
+        """Short message type, e.g. ``"csrv"`` for ``type.ankama.com/csrv``."""
         return self.type_url.rsplit("/", 1)[-1]
 
 

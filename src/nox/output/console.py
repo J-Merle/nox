@@ -16,6 +16,8 @@ def format_effect(effect: Effect) -> str:
     label = stat_label(effect.id)
     if effect.text is not None:
         return f"{label} {effect.text!r}"
+    if effect.dice is not None:
+        return f"{label} {effect.dice[0]}-{effect.dice[1]}"
     return f"{label} {effect.value}"
 
 

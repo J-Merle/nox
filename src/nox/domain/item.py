@@ -8,6 +8,8 @@ class Effect:
     id: int
     value: int | None = None
     text: str | None = None
+    # Weapon damage line: (min, max).
+    dice: tuple[int, int] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,7 +18,7 @@ class Item:
     gid: int
     type_id: int | None
     effects: tuple[Effect, ...]
-    # Prices for lots of 1, 10 and 100 (0 = not sold in that lot size).
+    # Prices for lots of 1, 10, 100 and 1000 (0 = not sold in that lot size).
     prices: tuple[int, ...]
 
     @property

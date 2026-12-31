@@ -37,9 +37,9 @@ def _packets(stream: bytes, size: int = 300) -> list[Ether]:
     return [client_noise, *pkts]
 
 
-def test_pcap_replay(tmp_path: Path, dora_frame: bytes, gelanos_frame: bytes) -> None:
+def test_pcap_replay(tmp_path: Path, dora_frame: bytes, gelano_frame: bytes) -> None:
     pcap = tmp_path / "capture.pcap"
-    wrpcap(str(pcap), _packets(b"tail-of-previous" + dora_frame + gelanos_frame))
+    wrpcap(str(pcap), _packets(b"tail-of-previous" + dora_frame + gelano_frame))
 
     pipeline = Pipeline()
     listings = [
@@ -49,19 +49,19 @@ def test_pcap_replay(tmp_path: Path, dora_frame: bytes, gelanos_frame: bytes) ->
         for m in pipeline.feed_segment(seg)
     ]
     assert [(lst.gid, len(lst.items)) for lst in listings if isinstance(lst, HdvListing)] == [
-        (6481, 16),
-        (2469, 29),
+        (703, 30),
+        (2469, 164),
     ]
 
 
 def test_cli_replay_hex(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["replay", str(FIXTURES / "dora.hex"), "--top", "1"]) == 0
+    assert main(["replay", str(FIXTURES / "hdv_dora.hex"), "--top", "1"]) == 0
     out = capsys.readouterr().out
-    assert "gid=6481" in out
-    assert "249,000" in out
+    assert "gid=703" in out
+    assert "12,999" in out
 
 
 def test_save_hex_roundtrip(tmp_path: Path, dora_frame: bytes) -> None:
-    assert main(["replay", str(FIXTURES / "dora.hex"), "--save-hex", str(tmp_path)]) == 0
-    [saved] = tmp_path.glob("*_iqs.hex")
+    assert main(["replay", str(FIXTURES / "hdv_dora.hex"), "--save-hex", str(tmp_path)]) == 0
+    [saved] = tmp_path.glob("*_csrv.hex")
     assert read_hex_dump(saved) == dora_frame

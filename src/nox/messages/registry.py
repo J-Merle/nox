@@ -1,4 +1,4 @@
-"""Map ``Any`` type names (``"iqs"``...) to parsers of their value bytes."""
+"""Map ``Any`` type names (``"csrv"``...) to parsers of their value bytes."""
 
 from __future__ import annotations
 

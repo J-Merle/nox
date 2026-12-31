@@ -45,7 +45,8 @@ class Printer:
         if self.debug:
             print(format_debug(msg), file=self.out)
         if isinstance(msg.parsed, HdvListing):
-            print(format_listing(msg.parsed, self.top), file=self.out)
+            if msg.parsed.items:
+                print(format_listing(msg.parsed, self.top), file=self.out)
         elif msg.any is not None and msg.parsed is None and msg.error is None:
             log.debug("Unhandled message type %s", msg.any.type_name)
         self.out.flush()

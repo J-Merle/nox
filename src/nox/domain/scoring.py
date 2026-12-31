@@ -16,6 +16,10 @@ DEFAULT_WEIGHTS: Mapping[int, float] = {
     StatId.LUCK: 1,
     StatId.AGILITY: 1,
     StatId.DAMAGE_FIRE: 5,
+    StatId.INTEL_DEBUF: -1,
+    StatId.STRENGTH_DEBUF: -1,
+    StatId.LUCK_DEBUF: -1,
+    StatId.AGI_DEBUF: -1,
 }
 
 
