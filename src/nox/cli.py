@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 import logging
+import os
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -13,7 +14,7 @@ from typing import TextIO
 from nox.capture.common import DEFAULT_SERVER_PORT, bpf_filter, is_from_server
 from nox.messages.hdv import HdvListing
 from nox.net.reassembly import FlowKey, TcpSegment
-from nox.output.console import format_debug, format_listing
+from nox.output.console import Style, format_debug, format_listing
 from nox.output.hexdump import HexSaver
 from nox.pipeline import DecodedMessage, Pipeline
 
@@ -32,29 +33,65 @@ class Printer:
         debug: bool,
         out: TextIO | None = None,
         saver: HexSaver | None = None,
+        style: Style | None = None,
+        min_profit: int = 1,
+        min_margin: float = 0.0,
     ) -> None:
         self.top = top
         self.debug = debug
         self.out = out if out is not None else sys.stdout
         self.saver = saver
+        self.style = style if style is not None else Style(False)
+        self.min_profit = min_profit
+        self.min_margin = min_margin
 
     def handle(self, msg: DecodedMessage) -> None:
         if self.saver is not None:
             path = self.saver.save(msg)
             log.info("Saved %s", path)
         if self.debug:
-            print(format_debug(msg), file=self.out)
+            print(format_debug(msg, self.style), file=self.out)
         if isinstance(msg.parsed, HdvListing):
             if msg.parsed.items:
-                print(format_listing(msg.parsed, self.top), file=self.out)
+                text = format_listing(
+                    msg.parsed,
+                    self.top,
+                    style=self.style,
+                    min_profit=self.min_profit,
+                    min_margin=self.min_margin,
+                )
+                print(text, file=self.out)
         elif msg.any is not None and msg.parsed is None and msg.error is None:
             log.debug("Unhandled message type %s", msg.any.type_name)
         self.out.flush()
 
 
+def _use_color(no_color: bool) -> bool:
+    if no_color or "NO_COLOR" in os.environ or not sys.stdout.isatty():
+        return False
+    if sys.platform == "win32":
+        import ctypes
+
+        # Enable ANSI escape sequences in the classic Windows console.
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-11)
+        mode = ctypes.c_uint32()
+        if not kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            return False
+        kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+    return True
+
+
 def _printer(args: argparse.Namespace) -> Printer:
     saver = HexSaver(args.save_hex) if args.save_hex else None
-    return Printer(args.top, args.debug, saver=saver)
+    return Printer(
+        args.top,
+        args.debug,
+        saver=saver,
+        style=Style(_use_color(args.no_color)),
+        min_profit=args.min_profit,
+        min_margin=args.min_margin / 100,
+    )
 
 
 def _segment_handler(
@@ -163,6 +200,21 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="DIR",
         help="save every decoded message as a .hex fixture in DIR",
     )
+    display.add_argument(
+        "--min-profit",
+        type=int,
+        default=1,
+        metavar="KAMAS",
+        help="only show resale deals earning at least KAMAS after tax (default 1)",
+    )
+    display.add_argument(
+        "--min-margin",
+        type=float,
+        default=0.0,
+        metavar="PCT",
+        help="only show resale deals with profit >= PCT %% of the purchase price (default 0)",
+    )
+    display.add_argument("--no-color", action="store_true", help="disable coloured output")
 
     iface = argparse.ArgumentParser(add_help=False)
     iface.add_argument("--iface", help="interface name, IP or description (see 'nox ifaces')")

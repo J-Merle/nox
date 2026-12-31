@@ -33,7 +33,7 @@ Data flows strictly downward; lower layers never import higher ones.
 |              | `proto/envelope.py`       | find `Any(type_url, value)` in a frame                 |
 |              | `proto/wire.py`           | schema-less protobuf decoder (`Message`, `DecodeError`) |
 | messages     | `messages/registry.py`, `hdv.py` | type suffix (`"csrv"`) -> typed parser            |
-| domain       | `domain/`                 | `Item`, `Effect`, `StatId`, scoring (pure, no I/O)     |
+| domain       | `domain/`                 | `Item`, `Effect`, `StatId`, scoring, resale (pure)     |
 | orchestration| `pipeline.py`             | wires layers, returns `DecodedMessage`s (UI-agnostic)   |
 | UI           | `cli.py`, `output/console.py` | argparse + text rendering only                     |
 
@@ -61,7 +61,8 @@ a GUI can reuse it later.
 5. Add a `.hex` fixture + tests; document fields in `docs/protocol.md`.
 
 **Add / rename a stat**: edit `StatId` in `domain/stats.py` and the table in `docs/protocol.md`.
-Scoring weights live in `domain/scoring.py` (`DEFAULT_WEIGHTS`).
+Scoring weights live in `domain/scoring.py` (`DEFAULT_WEIGHTS`); resale rules (tax,
+tolerance, malus handling) in `domain/resale.py`. Maluses must be listed in `DEBUFF_IDS`.
 
 ## Tests and fixtures
 

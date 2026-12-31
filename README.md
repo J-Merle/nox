@@ -15,6 +15,12 @@ Server messages are Protocol Buffers wrapped in `google.protobuf.Any`
 (`type.ankama.com/<type>`). HDV listings (`csrv`) are decoded into items, each scored by
 weighted stats (`power`) per kama (`efficiency`). Details in [docs/protocol.md](docs/protocol.md).
 
+Each listing also shows **resale deals**: offers you could buy and list again for a profit.
+The resale value is 1 kama under the cheapest *other* offer with stats at least as good
+(10% tolerance per stat, maluses ignored); profit = resale minus the 2% sale tax minus the
+purchase price. `comp` is the number of comparable offers: with only 1 (shown in yellow) the
+estimate relies on a single listing that may be overpriced. Rules in `src/nox/domain/resale.py`.
+
 ## Install
 
 Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
@@ -45,6 +51,9 @@ uv run nox record captures/hdv.pcap --duration 60
   `netstat -ano | findstr :5555` (Windows) or `ss -tnp | grep 5555` (Linux).
 - `--top N`: offers shown per listing (`0` = all). `--debug`: dump every decoded message.
 - `--save-hex DIR`: save every decoded message as a `.hex` test fixture.
+- `--min-profit KAMAS` / `--min-margin PCT`: only show resale deals earning at least that much
+  (after tax), e.g. `--min-profit 20000 --min-margin 30`.
+- `--no-color`: plain output (also disabled when piping or with the `NO_COLOR` variable).
 - `-v` (before the sub-command): debug logs, e.g. stream resync and unhandled types.
 
 To record and curate dumps for debugging, tests or protocol updates, see

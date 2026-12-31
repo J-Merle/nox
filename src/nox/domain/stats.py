@@ -50,6 +50,17 @@ class StatId(IntEnum):
     CRAFTED_BY = 988  # text effect: crafter name
 
 
+DEBUFF_IDS = frozenset(
+    {
+        StatId.LUCK_DEBUF,
+        StatId.AGI_DEBUF,
+        StatId.INTEL_DEBUF,
+        StatId.STRENGTH_DEBUF,
+        StatId.ESCAPE_DEBUF,
+    }
+)
+
+
 def stat_label(stat_id: int) -> str:
     try:
         return StatId(stat_id).name
