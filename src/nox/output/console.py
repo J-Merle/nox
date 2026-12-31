@@ -6,7 +6,7 @@ from collections.abc import Mapping
 
 from nox.domain.item import Effect
 from nox.domain.resale import SALE_TAX_PERCENT, deals
-from nox.domain.scoring import DEFAULT_WEIGHTS, rank
+from nox.domain.scoring import DEFAULT_WEIGHTS, power, rank
 from nox.domain.stats import DEBUFF_IDS, stat_label
 from nox.messages.hdv import HdvListing
 from nox.pipeline import DecodedMessage
@@ -91,7 +91,8 @@ def format_listing(
     lines += [
         style(f"  Resale deals: {len(found)} ({rule})", BOLD, MAGENTA),
         style(
-            f"  {'#':>2}  {'uid':>8}  {'price':>11}  {'resale':>11}  {'profit':>11}"
+            f"  {'#':>2}  {'uid':>8}  {'price':>11}  {'power':>7}  {'power/1k':>9}"
+            f"  {'resale':>11}  {'profit':>11}"
             f"  {'margin':>7}  {'comp':>4}  effects",
             DIM,
         ),
@@ -100,8 +101,11 @@ def format_listing(
         margin = d.margin or 0.0
         # A median over a single similar offer is fragile: show it as risky.
         color = GREEN if d.comparables > 1 else YELLOW
+        p = power(d.item, weights)
+        eff = f"{p / d.item.price * 1000:.3f}" if d.item.price else "-"
         lines.append(
             f"  {i:>2}  {d.item.uid:>8}  {style(f'{_kamas(d.item.price):>11}', YELLOW)}"
+            f"  {p:>7g}  {eff:>9}"
             f"  {_kamas(d.resale):>11}  {style(f'{_kamas(d.profit):>11}', BOLD, color)}"
             f"  {style(f'{margin:>7.0%}', color)}  {style(f'{d.comparables:>4}', color)}"
             f"  {_effects(d.item.effects, style)}"
