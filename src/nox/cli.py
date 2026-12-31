@@ -14,6 +14,7 @@ from nox.capture.common import DEFAULT_SERVER_PORT, bpf_filter, is_from_server
 from nox.messages.hdv import HdvListing
 from nox.net.reassembly import FlowKey, TcpSegment
 from nox.output.console import format_debug, format_listing
+from nox.output.hexdump import HexSaver
 from nox.pipeline import DecodedMessage, Pipeline
 
 log = logging.getLogger("nox")
@@ -25,12 +26,22 @@ CAPTURE_HELP = (
 
 
 class Printer:
-    def __init__(self, top: int, debug: bool, out: TextIO | None = None) -> None:
+    def __init__(
+        self,
+        top: int,
+        debug: bool,
+        out: TextIO | None = None,
+        saver: HexSaver | None = None,
+    ) -> None:
         self.top = top
         self.debug = debug
         self.out = out if out is not None else sys.stdout
+        self.saver = saver
 
     def handle(self, msg: DecodedMessage) -> None:
+        if self.saver is not None:
+            path = self.saver.save(msg)
+            log.info("Saved %s", path)
         if self.debug:
             print(format_debug(msg), file=self.out)
         if isinstance(msg.parsed, HdvListing):
@@ -38,6 +49,11 @@ class Printer:
         elif msg.any is not None and msg.parsed is None and msg.error is None:
             log.debug("Unhandled message type %s", msg.any.type_name)
         self.out.flush()
+
+
+def _printer(args: argparse.Namespace) -> Printer:
+    saver = HexSaver(args.save_hex) if args.save_hex else None
+    return Printer(args.top, args.debug, saver=saver)
 
 
 def _segment_handler(
@@ -64,7 +80,7 @@ def cmd_live(args: argparse.Namespace) -> int:
     from nox.capture.live import capture_live
 
     pipeline = Pipeline()
-    printer = Printer(args.top, args.debug)
+    printer = _printer(args)
     bpf = bpf_filter(args.server_port, args.port)
     if not args.port:
         log.warning(
@@ -94,7 +110,7 @@ def cmd_live(args: argparse.Namespace) -> int:
 def cmd_replay(args: argparse.Namespace) -> int:
     from nox.capture.replay import is_hex_dump, read_hex_dump, read_pcap
 
-    printer = Printer(args.top, args.debug)
+    printer = _printer(args)
     for path in args.files:
         pipeline = Pipeline()
         if is_hex_dump(path):
@@ -140,6 +156,12 @@ def build_parser() -> argparse.ArgumentParser:
     display = argparse.ArgumentParser(add_help=False)
     display.add_argument("--top", type=int, default=5, help="offers shown per listing, 0 = all")
     display.add_argument("--debug", action="store_true", help="dump every decoded message")
+    display.add_argument(
+        "--save-hex",
+        type=Path,
+        metavar="DIR",
+        help="save every decoded message as a .hex fixture in DIR",
+    )
 
     iface = argparse.ArgumentParser(add_help=False)
     iface.add_argument("--iface", help="interface name, IP or description (see 'nox ifaces')")

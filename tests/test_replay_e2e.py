@@ -9,7 +9,7 @@ from scapy.packet import Raw
 from scapy.utils import wrpcap
 
 from nox.capture.common import is_from_server
-from nox.capture.replay import read_pcap
+from nox.capture.replay import read_hex_dump, read_pcap
 from nox.cli import main
 from nox.messages.hdv import HdvListing
 from nox.pipeline import Pipeline
@@ -59,3 +59,9 @@ def test_cli_replay_hex(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert "gid=6481" in out
     assert "249,000" in out
+
+
+def test_save_hex_roundtrip(tmp_path: Path, dora_frame: bytes) -> None:
+    assert main(["replay", str(FIXTURES / "dora.hex"), "--save-hex", str(tmp_path)]) == 0
+    [saved] = tmp_path.glob("*_iqs.hex")
+    assert read_hex_dump(saved) == dora_frame

@@ -44,6 +44,20 @@ def read_varint(buf: bytes | bytearray, pos: int = 0) -> tuple[int, int]:
     raise DecodeError("varint longer than 10 bytes")
 
 
+def encode_varint(value: int) -> bytes:
+    if value < 0:
+        raise ValueError("cannot encode a negative varint")
+    out = bytearray()
+    while True:
+        byte = value & 0x7F
+        value >>= 7
+        if value:
+            out.append(byte | 0x80)
+        else:
+            out.append(byte)
+            return bytes(out)
+
+
 def to_int32(value: int) -> int:
     """Decode a protobuf int32/int64 varint (negatives are 64-bit two's complement)."""
     value &= (1 << 64) - 1

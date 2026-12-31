@@ -44,6 +44,7 @@ uv run nox record captures/hdv.pcap --duration 60
 - `--port`: the client's local port of the game connection (safer filter). Find it with
   `netstat -ano | findstr :5555` (Windows) or `ss -tnp | grep 5555` (Linux).
 - `--top N`: offers shown per listing (`0` = all). `--debug`: dump every decoded message.
+- `--save-hex DIR`: save every decoded message as a `.hex` test fixture.
 - `-v` (before the sub-command): debug logs, e.g. stream resync and unhandled types.
 
 To record and curate dumps for debugging, tests or protocol updates, see

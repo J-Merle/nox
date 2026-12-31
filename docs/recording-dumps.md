@@ -55,15 +55,22 @@ Compare it against the field maps in [protocol.md](protocol.md).
 
 Fixtures must be **small** and **free of personal data**.
 
-1. Keep only the frames you need. Simplest: export the stream bytes as hex. In Wireshark:
-   *Follow > TCP Stream*, select the server -> client direction, "Show data as: Raw",
-   copy the relevant part. Or copy a frame from `--debug` output.
-2. Save as `tests/fixtures/<name>.hex`: hex digits, whitespace ignored, `#` comments.
-   Start with a header comment: what it is, game version, where it came from.
+1. Export every decoded message of a capture as `.hex` files:
+   ```sh
+   uv run nox replay captures/x.pcap --save-hex captures/hex
+   ```
+   This writes `captures/hex/0001_<type>.hex`, `0002_<type>.hex`... Each file holds one complete
+   frame (length prefix included) with a header comment. `--save-hex` also works with `live`.
+2. Pick the file(s) you need (e.g. `*_iqs.hex` for HDV listings), copy them to
+   `tests/fixtures/<name>.hex` and fill in the `TODO` header line: game version, in-game action,
+   values seen on screen.
 3. Check it decodes: `uv run nox replay tests/fixtures/<name>.hex --top 0`.
 4. Add assertions in the matching test (e.g. `tests/test_hdv.py`) on values you can verify
    in game (prices, stats). Prefer `.hex` over `.pcap` fixtures; use a tiny `.pcap` only
    for TCP-level bugs (`!tests/fixtures/*.pcap` is allowed by `.gitignore`).
+
+Alternative: Wireshark *Follow > TCP Stream*, server -> client direction, "Show data as: Raw",
+copy the bytes of one frame into a `.hex` file.
 
 **Anonymize**: no chat messages, account names, character names or IPs you do not want
 public. Text effects (e.g. crafter names) are acceptable only if already public in game; when
