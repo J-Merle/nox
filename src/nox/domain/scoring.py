@@ -10,6 +10,8 @@ from nox.domain.stats import StatId
 
 DEFAULT_WEIGHTS: Mapping[int, float] = {
     StatId.PA: 100,
+    StatId.PM: 100,
+    StatId.INIT: 0.1,
     StatId.VITA: 1,
     StatId.INTEL: 1,
     StatId.STRENGTH: 1,

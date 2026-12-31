@@ -62,7 +62,7 @@ a GUI can reuse it later.
 
 **Add / rename a stat**: edit `StatId` in `domain/stats.py` and the table in `docs/protocol.md`.
 Scoring weights live in `domain/scoring.py` (`DEFAULT_WEIGHTS`); resale rules (tax,
-tolerance, malus handling) in `domain/resale.py`. Maluses must be listed in `DEBUFF_IDS`.
+similar-power band, median ratio) in `domain/resale.py`. Maluses must be listed in `DEBUFF_IDS`.
 
 ## Tests and fixtures
 

@@ -79,11 +79,11 @@ def format_listing(
             f"  {_effects(s.item.effects, style)}"
         )
 
-    found = deals(listing.items, min_profit, min_margin)
+    found = deals(listing.items, min_profit, min_margin, weights)
     shown_deals = found[:top] if top > 0 else found
     rule = (
         f"profit >= {min_profit:,}, margin >= {min_margin:.0%}, {SALE_TAX_PERCENT}% tax included,"
-        " comp = comparable offers"
+        " comp = similar offers compared"
     )
     if not found:
         lines.append(style(f"  No resale deal ({rule})", DIM))
@@ -98,7 +98,7 @@ def format_listing(
     ]
     for i, d in enumerate(shown_deals, 1):
         margin = d.margin or 0.0
-        # A single comparable offer may be overpriced and never sell: show it as risky.
+        # A median over a single similar offer is fragile: show it as risky.
         color = GREEN if d.comparables > 1 else YELLOW
         lines.append(
             f"  {i:>2}  {d.item.uid:>8}  {style(f'{_kamas(d.item.price):>11}', YELLOW)}"

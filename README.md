@@ -16,10 +16,11 @@ Server messages are Protocol Buffers wrapped in `google.protobuf.Any`
 weighted stats (`power`) per kama (`efficiency`). Details in [docs/protocol.md](docs/protocol.md).
 
 Each listing also shows **resale deals**: offers you could buy and list again for a profit.
-The resale value is 1 kama under the cheapest *other* offer with stats at least as good
-(10% tolerance per stat, maluses ignored); profit = resale minus the 2% sale tax minus the
-purchase price. `comp` is the number of comparable offers: with only 1 (shown in yellow) the
-estimate relies on a single listing that may be overpriced. Rules in `src/nox/domain/resale.py`.
+The resale value is the offer's power times the median kama/power ratio of similar offers
+(other offers of the listing within 20% of its power); profit = resale minus the 2% sale tax
+minus the purchase price. `comp` is the number of similar offers: with only 1 (shown in
+yellow) the estimate is fragile. Estimates are only as good as the stat weights in
+`src/nox/domain/scoring.py`; rules in `src/nox/domain/resale.py`.
 
 ## Install
 

@@ -50,7 +50,7 @@ def test_maluses_are_debuff_ids_with_positive_values() -> None:
         Effect(StatId.LUCK_DEBUF, 37),
         Effect(StatId.INTEL_DEBUF, 41),
     )
-    assert power(boots) == -139
+    assert power(boots) == 100 - 139
 
 
 def test_weapon_damage_lines_have_dice() -> None:
