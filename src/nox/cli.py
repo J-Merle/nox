@@ -82,6 +82,9 @@ def cmd_live(args: argparse.Namespace) -> int:
             iface=args.iface,
             timeout=args.duration,
         )
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     except (PermissionError, OSError, RuntimeError) as exc:
         print(f"Capture failed: {exc}\n{CAPTURE_HELP}", file=sys.stderr)
         return 2
@@ -115,6 +118,9 @@ def cmd_record(args: argparse.Namespace) -> int:
         count = record(
             args.output, bpf=bpf, iface=args.iface, count=args.count, timeout=args.duration
         )
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     except (PermissionError, OSError, RuntimeError) as exc:
         print(f"Capture failed: {exc}\n{CAPTURE_HELP}", file=sys.stderr)
         return 2
@@ -136,7 +142,7 @@ def build_parser() -> argparse.ArgumentParser:
     display.add_argument("--debug", action="store_true", help="dump every decoded message")
 
     iface = argparse.ArgumentParser(add_help=False)
-    iface.add_argument("--iface", help="capture interface (see 'nox ifaces')")
+    iface.add_argument("--iface", help="interface name, IP or description (see 'nox ifaces')")
     iface.add_argument("--duration", type=float, help="stop after N seconds")
 
     sub.add_parser("ifaces", help="list capture interfaces").set_defaults(func=cmd_ifaces)

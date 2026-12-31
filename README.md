@@ -36,7 +36,7 @@ Offline replay needs neither.
 
 ```sh
 uv run nox ifaces                          # list capture interfaces
-uv run nox live --iface "Ethernet" --port 51234
+uv run nox live --iface "Ethernet" --port 51234   # --iface: name or IP
 uv run nox replay tests/fixtures/dora.hex  # .hex stream dumps, .pcap or .pcapng
 uv run nox record captures/hdv.pcap --duration 60
 ```

@@ -20,8 +20,8 @@ netstat -ano | findstr :5555      # Windows: local address column holds the clie
 ss -tnp | grep 5555               # Linux
 ```
 
-Pick the interface with `uv run nox ifaces` (on Windows, names look like
-`\Device\NPF_{...}` or "Ethernet"/"Wi-Fi").
+Pick the interface with `uv run nox ifaces`. `--iface` accepts its name (e.g. "Ethernet",
+"Wi-Fi"), its IP address, its description or its Npcap device name (`\Device\NPF_{...}`).
 
 ## 3. Record
 
