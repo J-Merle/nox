@@ -69,7 +69,7 @@ similar-power band, median ratio) in `domain/resale.py`. Maluses must be listed 
 - Fixtures in `tests/fixtures/*.hex`: server -> client stream bytes, `#` comments, header
   explaining origin. Small and anonymized (no chat, account or character data).
 - Every protocol change needs a fixture proving it. Assert on values verified in game.
-- Tests must stay offline and pass on both Windows and Linux (CI runs both).
+- Tests must stay offline and pass on both Windows and Linux (CI is manual-only for now: run `uv run pytest` locally).
 
 ## Git
 

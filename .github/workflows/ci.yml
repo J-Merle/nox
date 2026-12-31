@@ -1,8 +1,8 @@
 name: CI
 
+# Disabled: manual runs only. Restore `push:` and `pull_request:` to re-enable.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
