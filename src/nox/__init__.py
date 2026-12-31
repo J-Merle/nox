@@ -1,0 +1,3 @@
+"""Dofus network traffic analyzer."""
+
+__version__ = "0.1.0"

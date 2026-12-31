@@ -1,1 +1,20 @@
-main
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Local captures: only curated files under tests/fixtures/ are committed
+captures/
+*.pcap
+*.pcapng
+!tests/fixtures/*.pcap
+!tests/fixtures/*.pcapng
+
+# Legacy C build output
+legacy/main
